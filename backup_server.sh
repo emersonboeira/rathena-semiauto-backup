@@ -25,8 +25,11 @@ SQL_FILENAME="dbdump_$CURRENT_DATE.sql"
 echo "############# RUNNING BFRO BACKUP PROCEDURE #############"
 
 # Test if the bfro server is running:
-if pgrep -x "map-server" > /dev/null; then
-    echo "Error: The server is currently running! Stop the server before proceeding with the backup!"
+if pgrep -x "login-server" > /dev/null || \
+   pgrep -x "char-server" > /dev/null || \
+   pgrep -x "map-server" > /dev/null || \
+   pgrep -x "web-server" > /dev/null; then
+    echo "Error: the rAthena server is currently running! Stop the server before proceeding with the backup!"
     exit 1
 fi
 
