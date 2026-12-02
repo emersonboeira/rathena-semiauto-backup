@@ -48,7 +48,7 @@ sleep 0.5
 
 # Running the MariaDB dump:
 echo "Running the SQL dump into a file!"
-# mysqldump -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" > "$MARIADBDUMP_DIR/$SQL_FILENAME"
+mysqldump -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" > "$MARIADBDUMP_DIR/$SQL_FILENAME"
 sleep 0.5
 
 # Copying the conf/import folder to the destination
